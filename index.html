@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAEVRA – Software Engineering, AI &amp; Automation Lab</title>
+<meta name="description" content="CAEVRA is an independent technology lab building custom software, AI-powered solutions and intelligent automation for businesses. Start a conversation on WhatsApp.">
+<meta name="business-profile-verification" content="qc7Kq1mPjEHRfIalgArL6YR3CqcZwxGOH3StPqaIptM">
+<meta name="theme-color" content="#0b0d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23c9f43f' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d0b;--panel:#121512;--line:#232823;--text:#ecefe8;--mute:#98a092;--acc:#c9f43f;--ink:#0b0d0b;--pad:clamp(1.25rem,5vw,4rem)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:1}
+h2{font-size:clamp(2rem,5vw,3.4rem)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;border:1px solid var(--acc);background:var(--acc);color:var(--ink);font-weight:600;font-size:1rem;text-decoration:none;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--text);border-color:#3a423a}
+.btn.sm{padding:.55rem 1.1rem;font-size:.95rem}
+section{padding:clamp(4rem,9vw,7rem) 0}
+
+/* nav */
+header{position:sticky;top:0;z-index:20;background:rgba(11,13,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.14em;text-decoration:none}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(3.5rem,8vw,6.5rem);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.4;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.hero .wrap{position:relative}
+.tag{color:var(--acc);font-size:.9rem;margin-bottom:1.5rem}
+h1{font-size:clamp(3.2rem,10.5vw,8.5rem);line-height:.92;letter-spacing:-.05em;max-width:11ch}
+.lead{max-width:56ch;color:var(--mute);margin:1.75rem 0 2.25rem;font-size:1.15rem}
+.lead strong{color:var(--text);font-weight:400}
+.actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.pipe-wrap{margin-top:clamp(3rem,7vw,5rem);overflow-x:auto;border-top:1px solid var(--line)}
+.pipe{display:block;min-width:660px;width:100%;height:auto}
+.pipe .line{fill:none;stroke:#3a423a;stroke-width:2}
+.pipe .node{fill:var(--bg);stroke:var(--acc);stroke-width:2.5;transform-box:fill-box;transform-origin:center;transition:transform .2s,fill .2s;cursor:pointer}
+.pipe .node:hover{transform:scale(1.7);fill:var(--acc)}
+.pipe text{fill:var(--mute);font-size:20px;text-anchor:middle;font-family:"IBM Plex Mono",ui-monospace,monospace}
+.pipe .signal{fill:var(--acc)}
+
+/* services */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 3rem;margin-bottom:3rem}
+.sec-head p{color:var(--mute);max-width:44ch}
+.row{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:1rem 3rem;align-items:center;padding:2rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.row p{color:var(--mute)}
+
+/* build table */
+.build{background:var(--panel);border-block:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:400;color:var(--mute);font-size:.9rem;padding:0 0 1rem}
+td{padding:1.15rem 0;border-top:1px solid var(--line);font-size:1.15rem}
+td:last-child{color:var(--acc);font-weight:600}
+td:first-child{padding-right:1.5rem}
+.note{margin-top:2rem;color:var(--mute);max-width:60ch}
+
+/* process */
+ol{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:2rem 1.5rem;margin-top:3rem}
+ol li{border-top:2px solid var(--acc);padding-top:1.1rem}
+ol .n{color:var(--acc);font-size:.9rem}
+ol h3{font-size:1.5rem;margin:.5rem 0 .6rem}
+ol p{color:var(--mute);font-size:1rem}
+
+/* contact */
+.contact{background:var(--acc);color:var(--ink)}
+.contact a:focus-visible{outline-color:var(--ink)}
+.contact .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center}
+.contact h2{font-size:clamp(2.6rem,7vw,5.5rem);line-height:.95;letter-spacing:-.045em}
+.contact .copy{margin-top:1.5rem;max-width:50ch;font-size:1.15rem}
+.panel{background:var(--ink);color:var(--text);padding:2rem;border-radius:20px}
+.panel .mono{color:var(--acc);font-size:.9rem}
+.panel h3{font-size:1.9rem;margin:.6rem 0 .75rem}
+.panel p{color:var(--mute);margin-bottom:1.5rem}
+.panel .num{display:block;margin-top:1.1rem;color:var(--text);font-size:1.05rem}
+.contact .panel a:focus-visible{outline-color:var(--acc)}
+
+/* nav + marquee */
+.links{display:flex;gap:1.6rem;font-size:.95rem}
+.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--text)}
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0;background:var(--panel)}
+.track{display:flex;width:max-content;animation:slide 45s linear infinite;font-size:1.25rem;font-weight:600;color:var(--mute)}
+.track span{white-space:nowrap;padding-right:3rem}.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* chips */
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;grid-column:2}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:var(--mute)}
+/* system cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card{background:var(--bg);padding:2rem;transition:background .2s}.card:hover{background:var(--panel)}
+.ic{width:34px;height:34px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1.2rem}
+.card h3{font-size:1.35rem;margin-bottom:.5rem}.card p{color:var(--mute);font-size:1rem}
+/* flow diagram */
+.scroll{overflow-x:auto}
+.fl{display:block;min-width:660px;width:100%;height:auto}
+.fl text{fill:var(--text);font-size:17px;text-anchor:middle}.fl .dim{fill:var(--mute);font-size:14px}
+.fl .box{fill:var(--bg);stroke:#3a423a}.fl .core{fill:none;stroke:var(--acc);stroke-width:2}
+.flow path{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-dasharray:4 7;animation:dash 1.4s linear infinite;opacity:.75}
+@keyframes dash{to{stroke-dashoffset:-11}}
+/* stack tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}
+.tabs button{font:inherit;font-size:.95rem;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:.5rem 1.1rem;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+.tabs button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.pan[hidden]{display:none}.pan .chips li{font-size:1.1rem;padding:.55rem 1.2rem;color:var(--text)}
+/* industries */
+.inds{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.ind{border:1px solid var(--line);border-radius:14px;padding:1.3rem;transition:border-color .2s}.ind:hover{border-color:var(--acc)}
+.ind b{display:block;font-size:1.05rem;margin-bottom:.4rem}.ind span{display:block;color:var(--mute);font-size:.9rem;line-height:1.4}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.inds{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:860px){.links{display:none}.row .chips{grid-column:1}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}.inds{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.track,.flow path{animation:none}}
+
+/* footer */
+footer{padding:3.5rem 0 4.5rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem 3rem}
+footer p{color:var(--mute);max-width:42ch;margin-top:.6rem}
+.copy-r{color:var(--mute);font-size:.85rem;margin-top:2rem;width:100%}
+
+/* mobile quick-chat */
+.float{display:none}
+@media(max-width:860px){
+  .row{grid-template-columns:1fr}
+  .row .btn{justify-self:start}
+  ol{grid-template-columns:1fr}
+  .contact .wrap{grid-template-columns:1fr}
+  header .btn{display:none}
+  .float{display:inline-flex;position:fixed;right:1rem;bottom:1rem;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pipe .node{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="CAEVRA home">CAEVRA</a>
+    <nav class="links" aria-label="Sections"><a href="#capabilities">Services</a><a href="#systems">Systems</a><a href="#stack">Stack</a><a href="#industries">Industries</a><a href="#contact">Contact</a></nav>
+    <a class="btn sm" data-wa="Hi CAEVRA, I’d like to discuss a project." href="https://wa.me/919696077876">Start a Conversation</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <p class="tag mono">Independent software engineering, AI &amp; automation lab</p>
+    <h1>Engineering what’s next.</h1>
+    <p class="lead">CAEVRA is an independent technology lab working at the intersection of software engineering, artificial intelligence and intelligent automation. <strong>We design, build and integrate technology that helps businesses solve problems, streamline operations and turn ideas into working systems.</strong></p>
+    <div class="actions">
+      <a class="btn" data-wa="Hi CAEVRA, I’d like to discuss a project." href="https://wa.me/919696077876">Discuss a Project ↗</a>
+      <a class="btn ghost" href="#capabilities">Explore Our Capabilities</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="pipe-wrap">
+      <svg class="pipe" viewBox="0 0 900 230" role="img" aria-label="An idea travelling through architecture, prototype and build to a deployed system">
+        <path id="route" class="line" d="M60,115 C150,45 165,185 255,115 S360,45 450,115 S555,185 645,115 S750,45 840,115"/>
+        <g>
+          <circle class="node" cx="60" cy="115" r="9"><title>Idea</title></circle>
+          <circle class="node" cx="255" cy="115" r="9"><title>Architecture</title></circle>
+          <circle class="node" cx="450" cy="115" r="9"><title>Prototype</title></circle>
+          <circle class="node" cx="645" cy="115" r="9"><title>Build</title></circle>
+          <circle class="node" cx="840" cy="115" r="9"><title>Deployed</title></circle>
+        </g>
+        <text x="60" y="190">idea</text>
+        <text x="255" y="190">architecture</text>
+        <text x="450" y="190">prototype</text>
+        <text x="645" y="190">build</text>
+        <text x="840" y="190">deployed</text>
+        <circle class="signal" r="5"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#route"/></animateMotion></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-label="Technologies we work with"><div class="track"><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>TypeScript</span><span>PostgreSQL</span><span>OpenAI</span><span>Claude</span><span>LangChain</span><span>n8n</span><span>Docker</span><span>AWS</span><span>Flutter</span><span>Redis</span></div></div>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we do</h2>
+      <p>Four disciplines, one team. Start with the one closest to your problem.</p>
+    </div>
+    <div class="row">
+      <h3>Software Engineering</h3>
+      <p>Custom software, web applications, business platforms, APIs, dashboards and system integrations.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I’d like to enquire about custom software development." href="https://wa.me/919696077876">Enquire About Software</a>
+      <ul class="chips"><li>Web apps</li><li>Mobile apps</li><li>Business platforms</li><li>Dashboards</li><li>REST &amp; GraphQL APIs</li><li>SaaS MVPs</li><li>E-commerce &amp; payments</li><li>Admin panels</li></ul>
+    </div>
+    <div class="row">
+      <h3>Artificial Intelligence</h3>
+      <p>AI-powered applications, intelligent assistants, LLM integrations, document intelligence and business-specific AI solutions.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I’m interested in exploring an AI solution for my business." href="https://wa.me/919696077876">Explore AI Solutions</a>
+      <ul class="chips"><li>AI assistants</li><li>LLM apps</li><li>RAG on your data</li><li>Document intelligence</li><li>WhatsApp bots</li><li>Voice AI</li><li>Computer vision</li><li>AI agents</li></ul>
+    </div>
+    <div class="row">
+      <h3>Automation Systems</h3>
+      <p>Workflow automation, API integrations, process orchestration, data pipelines and elimination of repetitive tasks.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I’d like to discuss automating some of our business processes." href="https://wa.me/919696077876">Discuss Automation</a>
+      <ul class="chips"><li>Workflow automation</li><li>API integrations</li><li>CRM sync</li><li>Web scraping</li><li>Scheduled reports</li><li>Alerts &amp; notifications</li><li>Back-office bots</li></ul>
+    </div>
+    <div class="row">
+      <h3>Research &amp; Development</h3>
+      <p>Technical consulting, architecture design, rapid prototyping, proof-of-concepts and experimental technology solutions.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I have an idea I’d like to discuss with you." href="https://wa.me/919696077876">Discuss an Idea</a>
+      <ul class="chips"><li>Architecture design</li><li>Technical audits</li><li>Proof-of-concepts</li><li>Tech selection</li><li>Code reviews</li><li>Performance tuning</li></ul>
+    </div>
+    <div class="row">
+      <h3>Data &amp; Analytics</h3>
+      <p>Data pipelines, warehousing, reporting and live dashboards that turn scattered records into decisions.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I’d like to discuss data and analytics for my business." href="https://wa.me/919696077876">Discuss Data</a>
+      <ul class="chips"><li>ETL pipelines</li><li>Data warehousing</li><li>BI dashboards</li><li>Forecasting</li><li>Data cleaning</li></ul>
+    </div>
+    <div class="row">
+      <h3>Cloud &amp; DevOps</h3>
+      <p>Reliable deployment, hosting and monitoring so what we build stays fast, secure and online.</p>
+      <a class="btn sm" data-wa="Hi CAEVRA, I’d like to discuss cloud hosting and DevOps." href="https://wa.me/919696077876">Discuss Cloud &amp; DevOps</a>
+      <ul class="chips"><li>CI/CD</li><li>Docker &amp; Kubernetes</li><li>AWS / GCP / Azure</li><li>Monitoring</li><li>Security hardening</li></ul>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-5M13 16V8M18 16v-9"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><path d="M5 5h5v5H5zM14 14h5v5h-5zM10 7.5h4.5V14"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><path d="M5 6c0-1.5 3-2.5 7-2.5s7 1 7 2.5-3 2.5-7 2.5S5 7.5 5 6zM5 6v12c0 1.5 3 2.5 7 2.5s7-1 7-2.5V6M5 12c0 1.5 3 2.5 7 2.5s7-1 7-2.5"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+</defs></svg>
+
+<section id="systems">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Systems we build</h2>
+      <p>Practical, working systems that replace manual effort with software.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><svg class="ic"><use href="#i-chat"/></svg><h3>WhatsApp &amp; chat AI assistants</h3><p>Answer customers, qualify leads and book appointments around the clock.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-doc"/></svg><h3>Document intelligence</h3><p>Read invoices, contracts and forms, then extract, check and file the data.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-chart"/></svg><h3>Operations dashboards</h3><p>Live views of sales, stock and team performance in one place.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-flow"/></svg><h3>Workflow automation</h3><p>Connect your tools so approvals, alerts and updates run by themselves.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-db"/></svg><h3>Data pipelines &amp; reporting</h3><p>Collect, clean and unify scattered data into reliable reports.</p></div>
+      <div class="card"><svg class="ic"><use href="#i-app"/></svg><h3>Custom business platforms</h3><p>CRMs, portals, booking systems and internal tools shaped around your process.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How a typical system fits together</h2>
+      <p>Your data goes in, intelligent processing happens in the middle, and results land where your team already works.</p>
+    </div>
+    <div class="scroll">
+      <svg class="fl" viewBox="0 0 900 300" role="img" aria-label="WhatsApp, email, documents and databases flow through CAEVRA’s AI, automation and API layer into dashboards, alerts, reports and business systems">
+        <g class="flow"><path d="M190,42C275,42 275,150 360,150"/><path d="M190,107C275,107 275,150 360,150"/><path d="M190,172C275,172 275,150 360,150"/><path d="M190,237C275,237 275,150 360,150"/><path d="M540,150C625,150 625,42 710,42"/><path d="M540,150C625,150 625,107 710,107"/><path d="M540,150C625,150 625,172 710,172"/><path d="M540,150C625,150 625,237 710,237"/></g>
+        <rect class="box" x="20" y="20" width="170" height="44" rx="10"/><text x="105" y="48">WhatsApp</text>
+        <rect class="box" x="20" y="85" width="170" height="44" rx="10"/><text x="105" y="113">Email</text>
+        <rect class="box" x="20" y="150" width="170" height="44" rx="10"/><text x="105" y="178">Documents</text>
+        <rect class="box" x="20" y="215" width="170" height="44" rx="10"/><text x="105" y="243">Databases</text>
+        <rect class="core" x="360" y="40" width="180" height="220" rx="16"/><text class="dim" x="450" y="78">CAEVRA engine</text><text x="450" y="130">AI / LLM</text><text x="450" y="160">Automation</text><text x="450" y="190">APIs</text>
+        <rect class="box" x="710" y="20" width="170" height="44" rx="10"/><text x="795" y="48">Dashboards</text>
+        <rect class="box" x="710" y="85" width="170" height="44" rx="10"/><text x="795" y="113">Alerts</text>
+        <rect class="box" x="710" y="150" width="170" height="44" rx="10"/><text x="795" y="178">Reports</text>
+        <rect class="box" x="710" y="215" width="170" height="44" rx="10"/><text x="795" y="243">CRM / ERP</text>
+        <text class="dim" x="105" y="290">inputs</text><text class="dim" x="795" y="290">outputs</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Tech stack</h2>
+      <p>We choose tools to fit the problem, not the other way round. Here is what we work with.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Technology categories">
+      <button role="tab" aria-selected="true" data-t="0">Frontend</button><button role="tab" aria-selected="false" data-t="1">Backend</button><button role="tab" aria-selected="false" data-t="2">AI &amp; ML</button><button role="tab" aria-selected="false" data-t="3">Data</button><button role="tab" aria-selected="false" data-t="4">Cloud &amp; DevOps</button><button role="tab" aria-selected="false" data-t="5">Mobile</button><button role="tab" aria-selected="false" data-t="6">Automation</button>
+    </div>
+    <ul class="chips pan"><li>React</li><li>Next.js</li><li>Vue</li><li>TypeScript</li><li>Tailwind CSS</li><li>HTML / CSS / JS</li><li>Three.js</li></ul>
+    <ul class="chips pan" hidden><li>Node.js</li><li>Python</li><li>FastAPI</li><li>Django</li><li>Express</li><li>Go</li><li>REST &amp; GraphQL</li><li>WebSockets</li></ul>
+    <ul class="chips pan" hidden><li>OpenAI</li><li>Claude</li><li>Gemini</li><li>LangChain</li><li>RAG</li><li>Vector databases</li><li>Hugging Face</li><li>PyTorch</li><li>OCR</li><li>Whisper</li></ul>
+    <ul class="chips pan" hidden><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Redis</li><li>Supabase</li><li>Firebase</li><li>Pinecone</li><li>Airflow</li><li>Pandas</li></ul>
+    <ul class="chips pan" hidden><li>AWS</li><li>Google Cloud</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li><li>Nginx</li><li>Linux</li></ul>
+    <ul class="chips pan" hidden><li>React Native</li><li>Flutter</li><li>Expo</li><li>Progressive web apps</li></ul>
+    <ul class="chips pan" hidden><li>n8n</li><li>Zapier</li><li>Make</li><li>WhatsApp Business API</li><li>Twilio</li><li>Webhooks</li><li>Playwright</li><li>Queues &amp; cron jobs</li></ul>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Industries we build for</h2>
+      <p>The problems repeat across sectors. The solutions are tailored to yours.</p>
+    </div>
+    <div class="inds">
+      <div class="ind"><b>Retail &amp; e-commerce</b><span>Catalogues, orders, inventory sync</span></div>
+      <div class="ind"><b>Healthcare &amp; clinics</b><span>Bookings, records, reminders</span></div>
+      <div class="ind"><b>Education &amp; EdTech</b><span>Learning portals, admissions, tutors</span></div>
+      <div class="ind"><b>Finance &amp; fintech</b><span>Reconciliation, reporting, KYC flows</span></div>
+      <div class="ind"><b>Logistics</b><span>Tracking, dispatch, supply chain data</span></div>
+      <div class="ind"><b>Real estate</b><span>Lead handling, listings, site visits</span></div>
+      <div class="ind"><b>Manufacturing</b><span>Production tracking, quality, reports</span></div>
+      <div class="ind"><b>Hospitality &amp; travel</b><span>Reservations, guest messaging</span></div>
+      <div class="ind"><b>Professional services</b><span>Case tracking, documents, billing</span></div>
+      <div class="ind"><b>Startups &amp; SaaS</b><span>MVPs, product engineering, AI features</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What you can bring us</h2>
+    </div>
+    <table>
+      <thead><tr><th scope="col">If this sounds like you</th><th scope="col">We can build</th></tr></thead>
+      <tbody>
+        <tr><td>You need a business website or platform</td><td>Custom web application</td></tr>
+        <tr><td>There’s too much repetitive work</td><td>Automated workflows</td></tr>
+        <tr><td>You need an AI assistant</td><td>Business-specific AI assistant</td></tr>
+        <tr><td>Your business applications don’t talk to each other</td><td>Integrated systems</td></tr>
+        <tr><td>Documents are processed by hand</td><td>AI-powered document processing</td></tr>
+        <tr><td>You need to validate a product idea</td><td>MVP and rapid prototyping</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Don’t see your situation here? Describe it in your own words. Most good projects start that way.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How we work</h2>
+    <ol>
+      <li><span class="n mono">1</span><h3>Understand</h3><p>Your business, requirements and challenges.</p></li>
+      <li><span class="n mono">2</span><h3>Architect</h3><p>Design the appropriate technical solution.</p></li>
+      <li><span class="n mono">3</span><h3>Prototype</h3><p>Validate the approach before committing to full development.</p></li>
+      <li><span class="n mono">4</span><h3>Engineer</h3><p>Build, integrate, test and deploy.</p></li>
+      <li><span class="n mono">5</span><h3>Evolve</h3><p>Maintain, optimise and improve the system.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have an idea? Let’s engineer it.</h2>
+      <p class="copy">Whether you need custom software, an AI-powered solution, business automation or simply want to explore a technical idea, start a conversation with us. You don’t need a complete technical specification. Just tell us what you’re trying to achieve.</p>
+    </div>
+    <div class="panel">
+      <span class="mono">Talk to CAEVRA on WhatsApp</span>
+      <h3>Let’s discuss your project.</h3>
+      <p>Direct enquiries for software development, AI solutions, automation and consulting.</p>
+      <a class="btn" data-wa="Hi CAEVRA, I’d like to start a conversation about a project." href="https://wa.me/919696077876">Start a WhatsApp Conversation</a>
+      <span class="num mono">+91 96960 77876</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#top">CAEVRA</a>
+      <p>Independent thinking. Intelligent systems. Engineered solutions.</p>
+    </div>
+    <a class="btn" data-wa="Hi CAEVRA, I’d like to start a conversation." href="https://wa.me/919696077876">Start a Conversation</a>
+    <p class="copy-r mono">© 2026 CAEVRA. Software / AI / Automation.</p>
+  </div>
+</footer>
+
+<a class="btn float" data-wa="Hi CAEVRA, I’d like to start a conversation." href="https://wa.me/919696077876">Chat on WhatsApp</a>
+
+<script>
+(function () {
+  var base = "https://wa.me/919696077876?text=";
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    a.href = base + encodeURIComponent(a.getAttribute("data-wa"));
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+  var tabs = document.querySelectorAll(".tabs button"), pans = document.querySelectorAll(".pan");
+  tabs.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tabs.forEach(function (x, i) {
+        var on = x === b;
+        x.setAttribute("aria-selected", on);
+        pans[i].hidden = !on;
+      });
+    });
+  });
+  var tr = document.querySelector(".track");
+  if (tr) tr.innerHTML += tr.innerHTML;
+  var svg = document.querySelector(".pipe");
+  if (svg && window.matchMedia("(prefers-reduced-motion: reduce)").matches && svg.pauseAnimations) {
+    svg.pauseAnimations();
+  }
+})();
+</script>
+</body>
+</html>
